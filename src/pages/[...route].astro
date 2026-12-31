@@ -1,0 +1,55 @@
+---
+import {excludeFromIndex} from "../lib/crawl"
+import {stamp} from "../lib/modified"
+import {promotionEnabled} from "../lib/promotion"
+import {entities} from '../lib/schema'
+import {pages} from '../lib/pages'
+import {ico,faq,links,type Page} from '../lib/ui'
+import {nav,domain,contact,production} from '../site.config'
+import '../styles/main.css'
+export function getStaticPaths(){return pages.map(page=>({params:{route:page.url.slice(1,-1)||undefined},props:{page}}))}
+const {page}:{page:Page}=Astro.props
+const {name,url,desc,body,category,related}=page
+const home=url==='/', parent=home?'/':'/'+url.split('/')[1]+'/'
+const title=page.title||name+'｜一元机场',canonical=domain+url
+const crumbs=[pages[0],...(parent!==url?[pages.find(p=>p.url===parent)!]:[]),...(home?[]:[page])]
+const noindex=excludeFromIndex(production,url)
+const record=stamp(page)
+const graph=[
+{'@type':'Organization','@id':domain+'/#org',name:'一元机场',url:domain+'/',logo:domain+'/avatar.png'},
+{'@type':'WebSite','@id':domain+'/#site',name:'一元机场',url:domain+'/',publisher:{'@id':domain+'/#org'}},
+{'@type':page.type||'WebPage',name,headline:name,description:desc,url:canonical,inLanguage:'zh-CN',isPartOf:{'@id':domain+'/#site'},datePublished:record.publishedAt??undefined,dateModified:record.date,...page.extra},
+{'@type':'BreadcrumbList',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,name:c.name,item:domain+c.url}))},
+...(page.faq && url==="/faq/"?[{'@type':'FAQPage',mainEntity:page.faq.map(([q,r])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:r}}))}]:[]),...entities(page)]
+---
+<!doctype html>
+<html lang="zh-CN" data-promotions={promotionEnabled ? "on":"off"}><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>{title}</title><meta name="description" content={desc}/><link rel="canonical" href={canonical}/>
+<meta name="robots" content={noindex?'noindex, nofollow':'index, follow'}/>
+<meta property="og:title" content={title}/><meta property="og:type" content={page.type==="Article"?"article":"website"}/><meta property="og:locale" content="zh_CN"/><meta property="og:description" content={desc}/><meta property="og:image" content={domain+'/og.jpg'}/><meta property="og:url" content={canonical}/>
+<link rel="icon" href="/favicon.svg"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><link rel="alternate" type="application/rss+xml" href="/rss.xml"/>
+<script type="application/ld+json" set:html={JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')}/>
+<script is:inline src="/theme.js"></script>
+</head><body>
+<a class="skip btn" href="#main">跳至正文</a>
+<div class="sky" aria-hidden="true"><picture><source media="(orientation:portrait)" srcset="/images/mobile.webp"/><source media="(max-width:1550px)" srcset="/images/sky-sm.webp"/><img src="/images/sky.webp" width="2560" height="1441" alt="" fetchpriority="high"/></picture><div class="sun"></div>{[1,2,3,4,5,6].map(i=><i style={'--i:'+i}></i>)}<div class="spotlight"></div><div class="spotlight second"></div></div>
+<header class="wrap glass">
+<a class="logo" href="/"><img src="/logomark.svg" width="52" height="52" alt=""/><div>一元机场<span>YIYUAN AIRPORT</span></div></a>
+<nav id="nav" aria-label="主导航">{Object.entries(nav).map(([k,v])=><a href={k} aria-current={k===parent?'page':undefined}>{v}</a>)}</nav>
+<div class="controls">{[['search','Search','全站搜索'],['theme','Moon','切换主题'],['menu','Menu','导航菜单']].map(([id,key,label])=><button id={id} aria-label={label} title={label} aria-expanded={id==='menu'?'false':undefined} set:html={ico(key,22)+(id==='theme'?ico('Sun',22):'')}/>)}</div>
+</header>
+<main class:list={["wrap", {directory:["/brands/","/coupons/","/recommend/"].includes(url)}]} id="main" data-category={category}>
+{!home&&<><nav aria-label="面包屑" class="crumb glass">{crumbs.map(c=>c===page?<span>{name}</span>:<a href={c.url}>{c.name}</a>)}</nav>
+<section class="glass pagehead"><span class="eyebrow">{category}</span><h1>{name}</h1><p>{desc}</p>{page.type==='Article'&&<small>一元机场编辑部 · 资料更新 {record.date}{record.publishedAt && ' · 首发 '+record.publishedAt}</small>}</section></>}
+<Fragment set:html={body}/>
+{page.faq&&<section class="glass block faq"><h2>常见问题</h2><Fragment set:html={faq(page.faq)}/></section>}
+{related&&<aside class="glass block"><h2>继续探索</h2><Fragment set:html={links(related)}/></aside>}
+</main>
+<footer class="wrap glass"><div class="logo"><img src="/logomark.svg" alt="" width="44" height="44"/>一元机场</div>
+<p>独立机场消费决策与技术知识门户 · yiyuanairport.blog</p>
+<div class="actions">{Object.entries({sitemap:'站点地图',about:'关于本站', 'editorial-policy':'编辑政策',methodology:'研究方法',disclosure:'商业披露',privacy:'隐私政策',disclaimer:'免责声明',contact:'纠错反馈',faq:'问答中心',search:'搜索'}).map(([k,v])=><a href={'/'+k+'/'}>{v}</a>)}{contact && <a href={'https://t.me/'+contact}>Telegram @{contact}</a>}</div><small>© 2026 一元机场 · 品牌图标为本站设计，非官方标识。部分链接为推广链接。</small></footer>
+<dialog class="glass" aria-label="全站搜索"><div class="heading"><h2>全站搜索</h2><button aria-label="关闭搜索" id="close" set:html={ico('X')}/></div><div class="searchbox"></div></dialog>
+<div role="status" id="toast"></div>
+<script>import '../lib/app'</script>
+</body></html>

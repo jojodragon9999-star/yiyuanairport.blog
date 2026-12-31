@@ -1,0 +1,274 @@
+[
+  {
+    "slug": "kexinyun",
+    "name": "可信云",
+    "price": 96.0,
+    "gb": 60.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "twilight",
+    "name": "暮光加速",
+    "price": 20.0,
+    "gb": 120.0,
+    "approx": false,
+    "cycle": "月付"
+  },
+  {
+    "slug": "breezenet",
+    "name": "微风网络",
+    "price": 137.0,
+    "gb": 100.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "flycat",
+    "name": "飞猫云",
+    "price": 84.0,
+    "gb": 50.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "dalaoyun",
+    "name": "大佬云",
+    "price": 19.99,
+    "gb": 150.0,
+    "approx": true,
+    "cycle": "月付"
+  },
+  {
+    "slug": "firefly",
+    "name": "Firefly",
+    "price": 96.0,
+    "gb": 60.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "worryfree",
+    "name": "无忧链接",
+    "price": 79.0,
+    "gb": 40.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "flashleap",
+    "name": "闪跃",
+    "price": 96.0,
+    "gb": 60.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "civet",
+    "name": "灵猫网络",
+    "price": 85.0,
+    "gb": 45.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "kuajie",
+    "name": "跨界云",
+    "price": 96.0,
+    "gb": 60.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "v2yun",
+    "name": "唯兔云",
+    "price": 120.0,
+    "gb": 15.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "u1s1",
+    "name": "U1S1",
+    "price": 96.0,
+    "gb": 60.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "guangsu",
+    "name": "光速云",
+    "price": 99.0,
+    "gb": 59.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "sogo",
+    "name": "Sogo云",
+    "price": 98.0,
+    "gb": 60.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "xingdao",
+    "name": "星岛梦",
+    "price": 96.0,
+    "gb": 60.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "ermao",
+    "name": "二猫云",
+    "price": 99.0,
+    "gb": 100.0,
+    "approx": false,
+    "cycle": "一次性"
+  },
+  {
+    "slug": "yifan",
+    "name": "一翻云",
+    "price": 98.0,
+    "gb": 60.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "global",
+    "name": "全球云",
+    "price": 100.0,
+    "gb": 100.0,
+    "approx": false,
+    "cycle": "一次性"
+  },
+  {
+    "slug": "invisible",
+    "name": "隐形人",
+    "price": 109.0,
+    "gb": 80.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "kuaili",
+    "name": "快狸",
+    "price": 15.0,
+    "gb": 66.0,
+    "approx": false,
+    "cycle": "月付"
+  },
+  {
+    "slug": "durian",
+    "name": "榴莲云",
+    "price": 96.0,
+    "gb": 60.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "lightning",
+    "name": "闪电鼠",
+    "price": 96.0,
+    "gb": 60.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "universal",
+    "name": "环球梯",
+    "price": 96.0,
+    "gb": 60.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "shenxing",
+    "name": "神行",
+    "price": 19.88,
+    "gb": 100.0,
+    "approx": false,
+    "cycle": "月付"
+  },
+  {
+    "slug": "yunjiexian",
+    "name": "云界线",
+    "price": 96.0,
+    "gb": 60.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "cosmos",
+    "name": "宇宙云",
+    "price": 96.0,
+    "gb": 60.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "feiv",
+    "name": "飞V",
+    "price": 99.0,
+    "gb": 65.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "ladder",
+    "name": "梯子云",
+    "price": 89.0,
+    "gb": 60.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "lingdong",
+    "name": "灵动云",
+    "price": 20.0,
+    "gb": 100.0,
+    "approx": false,
+    "cycle": "月付"
+  },
+  {
+    "slug": "speedworld",
+    "name": "速界",
+    "price": 15.0,
+    "gb": 50.0,
+    "approx": false,
+    "cycle": "月付"
+  },
+  {
+    "slug": "guangnian",
+    "name": "光年梯",
+    "price": 89.0,
+    "gb": 200.0,
+    "approx": false,
+    "cycle": "一次性"
+  },
+  {
+    "slug": "langwang",
+    "name": "浪网",
+    "price": 119.0,
+    "gb": 80.0,
+    "approx": false,
+    "cycle": "年付"
+  },
+  {
+    "slug": "edge",
+    "name": "边缘节点",
+    "price": 15.0,
+    "gb": 50.0,
+    "approx": false,
+    "cycle": "月付"
+  },
+  {
+    "slug": "jilian",
+    "name": "极连云",
+    "price": 96.0,
+    "gb": 60.0,
+    "approx": false,
+    "cycle": "年付"
+  }
+]

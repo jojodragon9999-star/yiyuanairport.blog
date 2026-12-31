@@ -1,0 +1,469 @@
+@media (max-width: 1320px) {
+  .wrap {
+    width: 93%;
+  }
+  header nav {
+    gap: 17px;
+    font-size: 15px;
+  }
+  .intro h1 {
+    font-size: 3.85vw;
+  }
+  .mini {
+    gap: 7px;
+  }
+  .mini .mark {
+    width: 50px;
+  }
+  .mini span {
+    font-size: 13px;
+  }
+  .quick {
+    padding: 22px;
+    gap: 14px;
+  }
+  .pick {
+    padding: 22px;
+  }
+}
+@media (max-width: 1140px) {
+  header.wrap {
+    height: 70px;
+    padding: 0 18px;
+  }
+  .controls #menu {
+    display: grid;
+  }
+  header nav {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: min(350px, 100%);
+    grid-template-columns: 1fr 1fr;
+    text-align: center;
+    padding: 20px;
+    border-radius: 18px;
+    background: var(--solid);
+    box-shadow: var(--shadow);
+  }
+  header nav.open {
+    display: grid;
+  }
+  .hero {
+    grid-template-columns: 1fr 355px;
+  }
+  .pick .mark {
+    width: 70px;
+    height: 70px;
+  }
+  .price,
+  .claims {
+    font-size: 13px;
+  }
+  .price b {
+    font-size: 41px;
+  }
+  .pick small {
+    font-size: 11px;
+  }
+  .intro {
+    padding: 28px;
+  }
+  .intro h1 {
+    font-size: 3.72vw;
+  }
+  .intro p {
+    font-size: 16px;
+  }
+  .flight img {
+    top: 34%;
+  }
+  .quick {
+    gap: 12px;
+    padding: 18px;
+    grid-template-columns: auto 1fr 1fr 1fr auto;
+  }
+  .quick label {
+    gap: 5px;
+    padding: 0 9px;
+    font-size: 14px;
+  }
+  .quick h2 {
+    font-size: 18px;
+  }
+  .quick select {
+    font-size: 14px;
+  }
+  .mini {
+    flex-direction: column;
+    text-align: center;
+    padding: 14px 6px;
+  }
+  .five {
+    gap: 10px;
+  }
+  .mini h3 {
+    font-size: 17px;
+  }
+  .mini .mark {
+    height: 48px;
+  }
+}
+@media (max-width: 960px) {
+  :root {
+    --gap: 16px;
+    --rad: 21px;
+  }
+  .hero {
+    grid-template-columns: 1fr;
+  }
+  .intro {
+    min-height: 342px;
+    padding: 36px;
+  }
+  .intro h1 {
+    font-size: 6vw;
+  }
+  .flight img {
+    top: 22%;
+  }
+  .pick {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 20px;
+    align-items: center;
+  }
+  .pick .mark {
+    right: auto;
+    left: 24px;
+    top: 15px;
+  }
+  .pick .badge,
+  .pick h2 {
+    margin: 0 0 0 82px;
+    width: fit-content;
+  }
+  .pick h2 {
+    grid-row: 2;
+  }
+  .pick .price {
+    grid-row: 3;
+  }
+  .pick .claims {
+    grid-row: 4;
+    margin: 0;
+  }
+  .pick .code {
+    grid-column: 2;
+    grid-row: 1/3;
+  }
+  .pick .actions {
+    grid-column: 2;
+    grid-row: 3;
+    margin: 0;
+  }
+  .pick small {
+    grid-column: 2;
+    grid-row: 4;
+  }
+  .quick {
+    grid-template-columns: 1fr 1fr;
+  }
+  .quick h2 {
+    grid-column: span 2;
+  }
+  .quick label {
+    padding: 0 16px;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .five {
+    display: flex;
+    overflow: auto;
+    padding: 10px 0;
+    scroll-snap-type: x mandatory;
+  }
+  .mini {
+    min-width: 170px;
+    scroll-snap-align: start;
+  }
+  .mag {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 260px 130px;
+  }
+  .feature {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+  .story {
+    padding: 16px;
+    font-size: 14px;
+  }
+  .story h3 {
+    font-size: 18px;
+  }
+}
+@media (max-width: 740px) {
+  :root {
+    --gap: 15px;
+    --rad: 20px;
+  }
+  body {
+    padding-top: 12px;
+  }
+  header.wrap {
+    margin-bottom: 16px;
+    height: 64px;
+    top: 9px;
+    border-radius: 19px;
+    padding: 0 14px;
+    gap: 8px;
+  }
+  .logo {
+    font-size: 19px;
+    gap: 5px;
+  }
+  .logo img {
+    width: 39px;
+  }
+  .logo span {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+  .controls {
+    gap: 6px;
+  }
+  .controls button {
+    height: 36px;
+    width: 36px;
+  }
+  .controls svg {
+    width: 19px;
+  }
+  .intro {
+    padding: 26px 23px;
+    min-height: 345px;
+    align-items: start;
+  }
+  .eyebrow {
+    font-size: 11px;
+  }
+  .intro h1 {
+    font-size: clamp(30px, 7.95vw, 40px);
+    margin: 14px 0 10px;
+    letter-spacing: -1.4px;
+  }
+  .intro p {
+    font-size: 14px;
+    letter-spacing: 0;
+  }
+  .intro .actions {
+    margin-top: 20px;
+    gap: 10px;
+  }
+  .intro .btn {
+    height: 44px;
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 14px;
+    gap: 6px;
+  }
+  .flight {
+    height: 50%;
+    width: 63%;
+    bottom: -4%;
+    top: auto;
+  }
+  .flight img {
+    top: 28%;
+    right: 7%;
+    width: min(58%, 140px);
+  }
+  .flight svg {
+    bottom: -18%;
+  }
+  .flight i {
+    display: none;
+  }
+  .intro:after {
+    background-position: 65% 50%;
+  }
+  .pick {
+    display: block;
+    padding: 21px;
+  }
+  .pick .badge,
+  .pick h2 {
+    margin: 0;
+  }
+  .pick h2 {
+    font-size: 25px;
+    margin-top: 6px;
+  }
+  .pick .mark {
+    left: auto;
+    top: 17px;
+    right: 20px;
+    width: 78px;
+    height: 78px;
+  }
+  .pick .code {
+    margin: 13px 0;
+  }
+  .pick .claims {
+    margin-top: 6px;
+  }
+  .pick .actions {
+    margin-bottom: 10px;
+  }
+  .quick,
+  .pair,
+  .grid,
+  .mag {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .quick h2 {
+    grid-column: auto;
+  }
+  .quick label {
+    height: 46px;
+  }
+  .heading {
+    margin: 24px 0 12px;
+  }
+  h2,
+  .heading h2 {
+    font-size: 21px;
+  }
+  .heading a {
+    font-size: 13px;
+  }
+  .mag {
+    grid-template-rows: 212px 118px 118px;
+  }
+  .feature {
+    grid-column: auto;
+    padding: 20px;
+  }
+  .feature h3 {
+    font-size: 23px;
+  }
+  .story img {
+    height: 90px;
+  }
+  .mini {
+    min-width: calc(50% - 5px);
+  }
+  .block,
+  .paper,
+  .pagehead,
+  footer.wrap,
+  .brand,
+  dialog.glass {
+    padding: 21px 18px;
+  }
+  .pagehead p,
+  .paper p,
+  .paper li,
+  details p {
+    font-size: 16px;
+  }
+  .crumb {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .crumb a:after {
+    margin-left: 6px;
+  }
+  .glass {
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+  .links {
+    gap: 8px;
+  }
+  .links a {
+    font-size: 14px;
+    padding: 5px 10px;
+  }
+  .feature span {
+    font-size: 12px;
+  }
+}
+@media (max-width: 374px) {
+  .intro,
+  .pick {
+    padding: 16px 12px;
+  }
+  .intro h1 {
+    font-size: 28px;
+  }
+  .intro p {
+    font-size: 13px;
+  }
+  .intro .btn {
+    padding: 0 10px;
+  }
+  .price,
+  .claims {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .price strong {
+    font-size: 16px;
+  }
+  .price b {
+    font-size: 36px;
+  }
+  .pick .btn {
+    padding: 0 5px;
+    font-size: 14px;
+  }
+  .pick small {
+    font-size: 10px;
+  }
+  .logo {
+    letter-spacing: 0;
+  }
+  .mini span {
+    font-size: 12px;
+  }
+  .heading h2 {
+    font-size: 18px;
+  }
+  .heading a {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  .spotlight {
+    display: none;
+  }
+  .sky i {
+    animation: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .lift:hover {
+    transform: none;
+  }
+}
+@media (update: slow) {
+  .sky i {
+    animation: none;
+  }
+  .glass {
+    backdrop-filter: blur(10px);
+  }
+}
+html.low .sky i {
+  animation: none;
+}
