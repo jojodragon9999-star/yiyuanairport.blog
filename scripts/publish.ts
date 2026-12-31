@@ -1,6 +1,6 @@
 import { robotsFile, excludeFromIndex } from "../src/lib/crawl";
 import { stamp } from "../src/lib/modified";
-import { readFileSync, writeFileSync, copyFileSync } from "node:fs";
+import { writeFileSync, copyFileSync } from "node:fs";
 import { domain, production } from "../src/site.config";
 import { pages } from "../src/lib/pages";
 const save = (name: string, s: string) => writeFileSync("dist/" + name, s);
@@ -27,44 +27,32 @@ save(
     )
     .join("")}</channel></rss>`,
 );
-save(
-  ".htaccess",
-  readFileSync("public/.htaccess", "utf8")
-    .replace(
-      "# PREVIEW",
-      production ? "" : 'Header always set X-Robots-Tag "noindex, nofollow"',
-    )
-    .replace(
-      "# CANONICAL",
-      production
-        ? `RewriteCond %{HTTPS} !=on [OR]
- RewriteCond %{HTTP_HOST} !^${new URL(domain).hostname.replaceAll(".", "\\.")}$ [NC]
- RewriteRule ^ ${domain}%{REQUEST_URI} [R=301,L]`
-        : "",
-    ),
-);
 copyFileSync("dist/404/index.html", "dist/404.html");
-console.log(
-  "Mode",
-  production ? "production" : "private preview",
-  "routes",
-  pages.length,
-);
-// Preview stays private on Apache even if someone copies it into a public root.
-if (!production) {
-  const current = readFileSync("dist/.htaccess", "utf8");
-  save(
-    ".htaccess",
-    current +
-      `
-<IfModule mod_authz_core.c>
- <IfModule mod_authz_host.c>
-  Require local
- </IfModule>
-</IfModule>
-`,
-  );
-}
+save("_headers", [
+  "/*",
+  "  X-Content-Type-Options: nosniff",
+  "  Referrer-Policy: strict-origin-when-cross-origin",
+  "  Permissions-Policy: camera=(), microphone=(), geolocation=()",
+  "  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'",
+  ...(production ? [
+    "https://yiyuanairport-blog.pages.dev/*",
+    "  X-Robots-Tag: noindex",
+    "https://:deployment.yiyuanairport-blog.pages.dev/*",
+    "  X-Robots-Tag: noindex",
+    "https://www.yiyuanairport.blog/*",
+    "  X-Robots-Tag: noindex",
+  ] : ["  X-Robots-Tag: noindex, nofollow"]),
+  "/_astro/*",
+  "  Cache-Control: public, max-age=31536000, immutable",
+  "/robots.txt",
+  "  Content-Type: text/plain; charset=utf-8",
+  "/sitemap.xml",
+  "  Content-Type: application/xml; charset=utf-8",
+  "/search-index.json",
+  "  X-Robots-Tag: noindex",
+  ""
+].join("\n"));
+console.log(production ? "Production candidate" : "Private preview", pages.length);
 import { chmodSync, readdirSync, mkdirSync } from "node:fs";
 chmodSync("dist", 0o755);
 for (const entry of readdirSync("dist", {

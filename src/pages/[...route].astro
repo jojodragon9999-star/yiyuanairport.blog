@@ -1,7 +1,7 @@
 ---
 import {excludeFromIndex} from "../lib/crawl"
 import {stamp} from "../lib/modified"
-import {promotionEnabled} from "../lib/promotion"
+import {promotionEnabled,registration} from "../lib/promotion"
 import {entities} from '../lib/schema'
 import {pages} from '../lib/pages'
 import {ico,faq,links,type Page} from '../lib/ui'
@@ -23,7 +23,7 @@ const graph=[
 ...(page.faq && url==="/faq/"?[{'@type':'FAQPage',mainEntity:page.faq.map(([q,r])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:r}}))}]:[]),...entities(page)]
 ---
 <!doctype html>
-<html lang="zh-CN" data-promotions={promotionEnabled ? "on":"off"}><head>
+<html lang="zh-CN" data-registration={promotionEnabled && url==="/compare/" ? JSON.stringify(registration) : undefined} data-promotions={promotionEnabled ? "on":"off"}><head>
 <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>{title}</title><meta name="description" content={desc}/><link rel="canonical" href={canonical}/>
 <meta name="robots" content={noindex?'noindex, nofollow':'index, follow'}/>

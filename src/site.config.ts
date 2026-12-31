@@ -1,8 +1,10 @@
 export const domain = "https://yiyuanairport.blog",
   contact = "",
   date = "2026-12-31";
-export const production = process.env.SITE_MODE === "production";
-if(production) throw Error("此源码仅支持本地预览");
+export const production =
+  typeof process !== "undefined" &&
+  process.env.SITE_MODE === "production" &&
+  (process.env.CF_PAGES !== "1" || process.env.CF_PAGES_BRANCH === "main");
 export const nav = {
   "/": "首页",
   "/recommend/": "机场推荐",

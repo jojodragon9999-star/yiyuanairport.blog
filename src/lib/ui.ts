@@ -1,4 +1,4 @@
-import { promotionEnabled } from "./promotion";
+import { promotionEnabled, registration } from "./promotion";
 import { offersFor } from "../data/coupons";
 import * as icons from "lucide";
 import {
@@ -38,7 +38,7 @@ export const heading = (
 export const external = (b: Brand, label = "查看当前价格") =>
   !promotionEnabled
     ? `<span class="btn" aria-disabled="true">注册暂未开放</span>`
-    : `<a href="${b.affiliateUrl}" target="_blank" rel="nofollow sponsored noopener" title="推广链接，在新窗口打开" class="btn primary">${label}${ico("ArrowUpRight", 17)}<span class="sr">推广链接，新窗口</span></a>`;
+    : `<a href="${registration[b.slug]}" target="_blank" rel="nofollow sponsored noopener" title="推广链接，在新窗口打开" class="btn primary">${label}${ico("ArrowUpRight", 17)}<span class="sr">推广链接，新窗口</span></a>`;
 export const signup = (b: Brand) =>
   external(b, `立即注册<span class="sr"> · ${b.name} · </span>`);
 export const copyCode = (b: Brand, code: string) =>
@@ -47,7 +47,7 @@ export function couponBlock(b: Brand) {
   const list = offersFor(b);
   return list.length
     ? `<div class="coupons">${list.map(({ code, note }) => `<div class="voucher">${copyCode(b, code)}<small>${note}</small></div>`).join("")}</div>`
-    : "";
+    : "<small>暂无已确认优惠码</small>";
 }
 export const mark = (b: Brand, size = 62) =>
   `<img class="mark" src="${b.icon}" alt="${b.name}本站设计图标" width="${size}" height="${size}">`;
@@ -128,7 +128,7 @@ export const brandGrid = brands
         ${a(b.url, mark(b, 44) + "<h2>" + b.name + "</h2><span>查看详情" + ico("ChevronRight", 15) + "</span>")}
         <small class="chosen-plan"></small><div class="quote"><p>${amount(plans[b.recommendationOrder - 1])} · ${traffic(plans[b.recommendationOrder - 1])}</p><span class="unit-price"></span></div>
       </div>
-      ${couponBlock(b) || `<small class="no-code">${ico("Ticket", 17)} 暂未收录优惠码</small>`}
+      ${couponBlock(b)}
       <div class="brand-cta"><div class="actions">${add(b)}${signup(b)}</div><small>推广链接 · 购买可能产生佣金</small></div></article>`,
   )
   .join("");

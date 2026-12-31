@@ -5,13 +5,14 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && tsx scripts/publish.ts",
+    "build": "astro build && tsx scripts/publish.ts && node tests/pages.mjs",
     "test": "vitest run",
     "check": "astro check",
     "preview": "python3 scripts/growth/serve.py",
     "research": "tsx scripts/research.ts",
     "prebuild": "npm run research",
-    "build:preview": "npm run build",
+    "build:preview": "SITE_MODE=preview npm run build",
+    "build:production": "SITE_MODE=production npm run build",
     "test:preventive": "node tests/preventive.mjs",
     "audit:icons": "node scripts/verify-icons.mjs"
   },

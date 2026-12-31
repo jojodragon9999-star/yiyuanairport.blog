@@ -1,9 +1,10 @@
 import { readFileSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { date, production } from "../site.config";
 import type { Page } from "./ui";
 type RecordDate = { hash: string; date: string; firstRecordedAt?: string };
 const path = "growth/history/lastmod.json";
-const history: Record<string, RecordDate> = existsSync(path)
+const history: Record<string, RecordDate> = !production && existsSync(path)
   ? JSON.parse(readFileSync(path, "utf8"))
   : {};
 const publications: Record<string, string> = existsSync("growth/history/publications.json") ? JSON.parse(
@@ -33,4 +34,4 @@ export function deriveStamp(
   };
 }
 export const stamp = (page: Page) =>
-  deriveStamp(page, history[page.url], today, publications[page.url] ?? null);
+  deriveStamp(page, history[page.url], history[page.url] ? today : date, publications[page.url] ?? null);

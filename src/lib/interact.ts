@@ -1,3 +1,4 @@
+const registration: Record<string, string> = JSON.parse(document.documentElement.dataset.registration || "{}");
 import { deviceClaim } from "../data/devices";
 import { listings as plans, offers as catalog } from "../data/market";
 import { brands, brandOf, type Plan } from "../data/db";
@@ -647,8 +648,8 @@ if ($("#compare")) {
             }),
             row("证据", (p) => p.verificationStatus),
             row("推广入口", (p) =>
-              document.documentElement.dataset.promotions === "on"
-                ? `<a href="${brandOf(p).affiliateUrl}" target="_blank" rel="nofollow sponsored noopener" title="新窗口打开推广链接">立即注册 ↗</a>`
+              document.documentElement.dataset.promotions === "on" && registration[p.brandId]
+                ? `<a href="${registration[p.brandId]}" target="_blank" rel="nofollow sponsored noopener" title="新窗口打开推广链接">立即注册 ↗</a>`
                 : "注册暂未开放",
             ),
           ],
