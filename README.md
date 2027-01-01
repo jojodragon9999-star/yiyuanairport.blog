@@ -42,3 +42,5 @@ npm run preview -- 3000
 本地准备好 YIYUAN_LINKS 后，执行 `npm run build:production` 可生成候选文件。构建本身不上传。两种模式都检查页面规范地址、站点地图、抓取规则和注册入口。正式版根域名允许抓取，搜索和错误页保留 noindex。Pages 备用域名及 www 使用响应头排除索引。404.html 提供自定义错误页。预览的 noindex 不能代替访问控制。
 
 本地可用 `wrangler pages dev dist --ip 127.0.0.1` 检查 Pages 响应。正式上线前检查主机名与脚本中的 Pages 项目名一致，按实际内容更新时间维护 src/site.config.ts 中的数据日期。更新源码而不触发 Pages 构建时，提交消息以 `[CF-Pages-Skip]` 开头。
+
+<!-- 正式上线 -->
